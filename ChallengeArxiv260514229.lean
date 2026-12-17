@@ -1,7 +1,6 @@
 module
 
-public import Mathlib.Order.Interval.Finset.Nat
-public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib
 
 @[expose] public section
 
