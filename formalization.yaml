@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of arXiv:2608.27697 Conjecture 12: Infinitely many sporadic integers with no triangular-number D(n) pair"
+  description: >-
+    A complete, self-contained Lean 4 proof of Conjecture 12 from Bagchi and Zhou-Zheng (arXiv:2608.27697), establishing that infinitely many integers n not congruent to 2 or 5 modulo 9 admit no Diophantine pair of positive triangular numbers with T_a * T_b + n = s^2. Using Fermat descent on odd divisors of x^2 - 2, the proof shows that every odd divisor of T_a or T_b for n = 2 * 7^(6t+2) (which satisfies n ≡ 8 mod 9) is ±1 modulo 8, forcing both triangular numbers to be 0 or 1 modulo 4 and contradicting the square equation modulo 4.
+  authors:
+    - "Scott Brown"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Scott Brown"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D09", "11B83"]
+
+sources:
+  - title: "Diophantine m-tuples of Triangular Numbers"
+    authors:
+      - "Sounak Bagchi"
+      - "Christian Zhou-Zheng"
+    id: "arXiv:2608.27697"
+    type: paper
+    location: "Conjecture 12 (sporadic values outside n ≡ 2, 5 mod 9)"
+    relationship: other
+    note: >-
+      Original problem source tracked in google-deepmind/formal-conjectures
+      (FormalConjectures/Arxiv/2608.27697/DiophantineTriangularNumbers.lean).
+    author_endorsement: "not-contacted"
+  - title: "Infinitely many sporadic integers without Diophantine triangular pairs via Fermat descent"
+    type: original-proof
+    relationship: other
+    note: >-
+      Original machine-checked Lean 4 proof produced at Presencis Ltd
+      (https://presencis.dev/proofs/arxiv-2608-27697/), using zero sorry, zero native_decide,
+      and strictly the three standard axioms [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Complete Lean 4 proof of `Arxiv.«2608.27697».infinite_sporadic_no_triangular_pair` matching `FormalConjectures/Arxiv/2608.27697/DiophantineTriangularNumbers.lean` verbatim.
+    Zero sorry, zero native_decide, standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Arxiv.«2608.27697».infinite_sporadic_no_triangular_pair"
+      file: "SolutionArxiv260827697.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-arxiv-2608-27697.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted formalization"]
+      tool_setup: >-
+        AI-assisted mathematical discovery and Lean 4 formalization directed, reviewed,
+        and verified by Scott Brown (Presencis Ltd) on leanprover/lean4:v4.36.0 with
+        Mathlib v4.36.0.
+  notes: >-
+    AI models assisted with proof search and Lean 4 formalization under human direction
+    by Scott Brown (Presencis Ltd), with full Lean 4 kernel and Comparator verification.
+
+review:
+  status: "ai-reviewed"
+  reviewers: []
+  notes: >-
+    No external human referee review yet; fully kernel-verified in Lean 4.36.0 against
+    standard axioms only with zero native_decide.
+
+acknowledgements: "Mathlib4 contributors, the Lean 4 team, and Google DeepMind Formal Conjectures."

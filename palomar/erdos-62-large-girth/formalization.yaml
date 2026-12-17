@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Erdős Problem 62 (Large-Girth Variant, Erdős 1987): Aleph-1 chromatic graphs omitting large-girth 4-chromatic subgraphs"
+  description: >-
+    A complete, self-contained Lean 4 disproof of Erdős's 1987 large-girth prediction in Erdős Problem 62 (FormalConjectures/ErdosProblems/62.lean, erdos_62.variants.large_girth). The proof constructs an aleph-1-chromatic tagged arc host graph and, for every prescribed girth bound g, an explicit finite 4-chromatic graph H of girth at least g admitting no subgraph copy into the host graph via a bounded-degree empty-rectangle counting and finite thinning argument.
+  authors:
+    - "Scott Brown"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Scott Brown"
+
+classification:
+  arxiv: ["math.CO", "math.LO"]
+  msc2020: ["05C15", "05C63", "03E02"]
+
+sources:
+  - title: "Some problems on finite and infinite graphs"
+    authors:
+      - "Paul Erdős"
+    id: "https://www.erdosproblems.com/62"
+    type: paper
+    location: "Contemp. Math. 65 (1987), 223-228; large-girth 4-chromatic subgraph variant"
+    relationship: other
+    note: >-
+      Original problem source tracked in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/62.lean).
+    author_endorsement: "not-contacted"
+  - title: "An aleph-1-chromatic tagged arc graph omitting large-girth 4-chromatic subgraphs"
+    type: original-proof
+    relationship: other
+    note: >-
+      Original machine-checked Lean 4 proof produced at Presencis Ltd
+      (https://presencis.dev/proofs/erdos-62-large-girth/), using zero sorry, zero native_decide,
+      and strictly the three standard axioms [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Complete Lean 4 proof of `Erdos62.erdos_62.variants.large_girth_false` matching `FormalConjectures/ErdosProblems/62.lean` verbatim.
+    Zero sorry, zero native_decide, standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos62.erdos_62.variants.large_girth_false"
+      file: "SolutionErdos62LargeGirth.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-erdos-62-large-girth.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted formalization"]
+      tool_setup: >-
+        AI-assisted mathematical discovery and Lean 4 formalization directed, reviewed,
+        and verified by Scott Brown (Presencis Ltd) on leanprover/lean4:v4.36.0 with
+        Mathlib v4.36.0.
+  notes: >-
+    AI models assisted with proof search and Lean 4 formalization under human direction
+    by Scott Brown (Presencis Ltd), with full Lean 4 kernel and Comparator verification.
+
+review:
+  status: "ai-reviewed"
+  reviewers: []
+  notes: >-
+    No external human referee review yet; fully kernel-verified in Lean 4.36.0 against
+    standard axioms only with zero native_decide.
+
+acknowledgements: "Mathlib4 contributors, the Lean 4 team, and Google DeepMind Formal Conjectures."

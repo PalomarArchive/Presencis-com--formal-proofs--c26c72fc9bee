@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ChallengeErdos1032Five",
+  "solution_module": "SolutionErdos1032Five",
+  "theorem_names": [
+    "Erdos1032.erdos_1032.variants.five"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,26 @@
+# Presencis Formal Proofs
+
+Self-contained, machine-checked Lean 4 (`v4.36.0` + `Mathlib v4.36.0`) formalizations of open mathematical conjectures tracked in [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures), published by [Presencis Research, Development & Engineering](https://presencis.dev/).
+
+Every proof uses **zero `sorry`**, **zero `native_decide`**, and strictly the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), structured for mechanical verification with `lake comparator` and the [Palomar Registry](https://palomar-registry.org/).
+
+## Verified Results
+
+| Problem | Upstream Statement | Result | Comparator Config | Ledger Page |
+|---|---|---|---|---|
+| **arXiv:2608.27697 (Conj. 12)** | `Arxiv.«2608.27697».infinite_sporadic_no_triangular_pair` | **Proved** (Fermat descent on $n = 2 \cdot 7^{6t+2}$) | `comparator-arxiv-2608-27697.json` | [presencis.dev/proofs/arxiv-2608-27697](https://presencis.dev/proofs/arxiv-2608-27697/) |
+| **Erdős Problem 895 (Hindman)** | `Erdos895.erdos_895.variants.hindman` | **Proved** (Hajnal 1995 for all $k \ge 1$) | `comparator-erdos-895-hindman.json` | [presencis.dev/proofs/erdos-895](https://presencis.dev/proofs/erdos-895/) |
+| **Erdős Problem 1032 (5-Critical)** | `Erdos1032.erdos_1032.variants.five` | **Proved** ($\delta(G) \ge n/150$) | `comparator-erdos-1032-five.json` | [presencis.dev/proofs/erdos-1032](https://presencis.dev/proofs/erdos-1032/) |
+| **Erdős Problem 62 (Large Girth)** | `¬ Erdos62.erdos_62.variants.large_girth` | **Disproved** ($\aleph_1$-chromatic tagged arc graph) | `comparator-erdos-62-large-girth.json` | [presencis.dev/proofs/erdos-62](https://presencis.dev/proofs/erdos-62/) |
+| **arXiv:2605.14229 (Problem 7)** | `Arxiv.«2605.14229».lm_diameter_attains_gap_bound` | **Proved** (Exact greedy gap bound for all $n \ge 1$) | `comparator-arxiv-2605-14229.json` | [presencis.dev/proofs/arxiv-2605-14229](https://presencis.dev/proofs/arxiv-2605-14229/) |
+
+## Building & Verifying
+
+```bash
+lake exe cache get
+lake build
+```
+
+## License
+
+Apache License 2.0 (see `LICENSE`).

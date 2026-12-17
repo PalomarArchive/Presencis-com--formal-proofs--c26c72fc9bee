@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ChallengeErdos62LargeGirth",
+  "solution_module": "SolutionErdos62LargeGirth",
+  "theorem_names": [
+    "Erdos62.erdos_62.variants.large_girth_false"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
