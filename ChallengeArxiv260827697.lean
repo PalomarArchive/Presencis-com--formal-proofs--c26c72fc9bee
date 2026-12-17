@@ -9,7 +9,7 @@ public import Mathlib.Data.Set.Finite.Basic
 # Challenge: arXiv:2608.27697, Conjecture 12 (Diophantine Pairs of Triangular Numbers)
 
 Matches `FormalConjectures/Arxiv/2608.27697/DiophantineTriangularNumbers.lean`
-(`Arxiv.«2608.27697».infinite_sporadic_no_triangular_pair`) verbatim.
+(`Arxiv260827697.infinite_sporadic_no_triangular_pair`) verbatim.
 -/
 
 namespace Nat
@@ -20,7 +20,7 @@ def triangular (n : ℕ) : ℕ :=
 
 end Nat
 
-namespace Arxiv.«2608.27697»
+namespace Arxiv260827697
 
 /-- The integer `n` admits a `D(n)` pair of triangular numbers: two positive triangular numbers
 `T_a` and `T_b`, not necessarily distinct, whose product plus `n` equals a positive perfect
@@ -35,4 +35,4 @@ theorem infinite_sporadic_no_triangular_pair :
     {n : ℤ | n % 9 ≠ 2 ∧ n % 9 ≠ 5 ∧ ¬ HasTriangularPair n}.Infinite := by
   sorry
 
-end Arxiv.«2608.27697»
+end Arxiv260827697

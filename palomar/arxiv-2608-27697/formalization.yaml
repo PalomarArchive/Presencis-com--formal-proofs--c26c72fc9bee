@@ -38,13 +38,13 @@ sources:
 
 status:
   scope: >-
-    Complete Lean 4 proof of `Arxiv.«2608.27697».infinite_sporadic_no_triangular_pair` matching `FormalConjectures/Arxiv/2608.27697/DiophantineTriangularNumbers.lean` verbatim.
+    Complete Lean 4 proof of `Arxiv260827697.infinite_sporadic_no_triangular_pair` matching `FormalConjectures/Arxiv/2608.27697/DiophantineTriangularNumbers.lean` verbatim.
     Zero sorry, zero native_decide, standard axioms only.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
-    - declaration: "Arxiv.«2608.27697».infinite_sporadic_no_triangular_pair"
+    - declaration: "Arxiv260827697.infinite_sporadic_no_triangular_pair"
       file: "SolutionArxiv260827697.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]

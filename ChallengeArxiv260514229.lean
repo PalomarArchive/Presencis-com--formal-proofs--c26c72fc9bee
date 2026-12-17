@@ -9,10 +9,10 @@ public import Mathlib.Data.Finset.Lattice.Fold
 # Challenge: arXiv:2605.14229, Problem 7 (Linear Multiplicity Rulers)
 
 Matches `FormalConjectures/Arxiv/2605.14229/LinearMultiplicityRulers.lean`
-(`Arxiv.«2605.14229».lm_diameter_attains_gap_bound`) verbatim.
+(`Arxiv260514229.lm_diameter_attains_gap_bound`) verbatim.
 -/
 
-namespace Arxiv.«2605.14229»
+namespace Arxiv260514229
 
 /-- Number of pairs of marks in `A` separated by `d`. -/
 def differenceCount (A : Finset ℕ) (d : ℕ) : ℕ :=
@@ -26,9 +26,9 @@ def IsLMRuler (A : Finset ℕ) : Prop :=
 def gapLowerBound (n : ℕ) : ℕ :=
   (((List.range n).flatMap fun i => List.replicate (i + 1) (i + 2)).take (n - 1)).sum
 
-end Arxiv.«2605.14229»
+end Arxiv260514229
 
-namespace Arxiv.«2605.14229»
+namespace Arxiv260514229
 
 /-- For every `n ≥ 1`, there exists an `n`-mark linear multiplicity ruler starting at `0`
 whose diameter attains `gapLowerBound n`. -/
@@ -37,4 +37,4 @@ theorem lm_diameter_attains_gap_bound :
       0 ∈ A ∧ A.card = n ∧ IsLMRuler A ∧ A.sup id = gapLowerBound n := by
   sorry
 
-end Arxiv.«2605.14229»
+end Arxiv260514229

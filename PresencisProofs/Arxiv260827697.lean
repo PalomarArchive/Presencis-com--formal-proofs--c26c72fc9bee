@@ -11,13 +11,13 @@ def triangular (n : ℕ) : ℕ :=
 
 end Nat
 
-namespace Arxiv.«2608.27697»
+namespace Arxiv260827697
 
 def HasTriangularPair (n : ℤ) : Prop :=
   ∃ a b : ℕ, ∃ s : ℤ, 0 < a ∧ 0 < b ∧ 0 < s ∧
     (Nat.triangular a : ℤ) * (Nat.triangular b : ℤ) + n = s ^ 2
 
-end Arxiv.«2608.27697»
+end Arxiv260827697
 
 end
 
@@ -31,7 +31,7 @@ of each consecutive pair forces both triangular numbers to be 0 or 1
 modulo 4. This contradicts the square equation since n is 2 modulo 4.
 -/
 
-open Arxiv.«2608.27697»
+open Arxiv260827697
 
 namespace Arxiv260827697Proof
 
@@ -207,12 +207,12 @@ end Arxiv260827697Proof
 
 @[expose] public section
 
-namespace Arxiv.«2608.27697»
+namespace Arxiv260827697
 
 theorem infinite_sporadic_no_triangular_pair :
     {n : ℤ | n % 9 ≠ 2 ∧ n % 9 ≠ 5 ∧ ¬ HasTriangularPair n}.Infinite :=
   Arxiv260827697Proof.infinite_sporadic
 
-end Arxiv.«2608.27697»
+end Arxiv260827697
 
 end

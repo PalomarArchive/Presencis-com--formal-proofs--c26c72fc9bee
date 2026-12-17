@@ -4,7 +4,7 @@ public import Mathlib
 
 @[expose] public section
 
-namespace Arxiv.«2605.14229»
+namespace Arxiv260514229
 
 /-- Number of pairs of marks in `A` separated by `d`. -/
 def differenceCount (A : Finset ℕ) (d : ℕ) : ℕ :=
@@ -18,7 +18,7 @@ def IsLMRuler (A : Finset ℕ) : Prop :=
 def gapLowerBound (n : ℕ) : ℕ :=
   (((List.range n).flatMap fun i => List.replicate (i + 1) (i + 2)).take (n - 1)).sum
 
-end Arxiv.«2605.14229»
+end Arxiv260514229
 
 /-
 Copyright 2026 The Formal Conjectures Authors.
@@ -37,7 +37,7 @@ limitations under the License.
 -/
 
 
-namespace Arxiv.«2605.14229».Proof
+namespace Arxiv260514229.Proof
 
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 4000
@@ -1493,13 +1493,13 @@ theorem lm_diameter_attains_gap_bound :
     change _ = ((blocks n).take (n-1)).sum
     rw [hp]
 
-end Arxiv.«2605.14229».Proof
+end Arxiv260514229.Proof
 
-namespace Arxiv.«2605.14229»
+namespace Arxiv260514229
 
 theorem lm_diameter_attains_gap_bound :
     ∀ n : ℕ, 1 ≤ n → ∃ A : Finset ℕ,
       0 ∈ A ∧ A.card = n ∧ IsLMRuler A ∧ A.sup id = gapLowerBound n :=
-  Arxiv.«2605.14229».Proof.lm_diameter_attains_gap_bound
+  Arxiv260514229.Proof.lm_diameter_attains_gap_bound
 
-end Arxiv.«2605.14229»
+end Arxiv260514229

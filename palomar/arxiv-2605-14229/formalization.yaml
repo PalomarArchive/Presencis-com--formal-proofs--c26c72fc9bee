@@ -35,13 +35,13 @@ sources:
 
 status:
   scope: >-
-    Complete Lean 4 proof of `Arxiv.«2605.14229».lm_diameter_attains_gap_bound` matching `FormalConjectures/Arxiv/2605.14229/LinearMultiplicityRulers.lean` verbatim.
+    Complete Lean 4 proof of `Arxiv260514229.lm_diameter_attains_gap_bound` matching `FormalConjectures/Arxiv/2605.14229/LinearMultiplicityRulers.lean` verbatim.
     Zero sorry, zero native_decide, standard axioms only.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
-    - declaration: "Arxiv.«2605.14229».lm_diameter_attains_gap_bound"
+    - declaration: "Arxiv260514229.lm_diameter_attains_gap_bound"
       file: "SolutionArxiv260514229.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]

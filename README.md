@@ -8,11 +8,11 @@ Every proof uses **zero `sorry`**, **zero `native_decide`**, and strictly the th
 
 | Problem | Upstream Statement | Result | Comparator Config | Ledger Page |
 |---|---|---|---|---|
-| **arXiv:2608.27697 (Conj. 12)** | `Arxiv.«2608.27697».infinite_sporadic_no_triangular_pair` | **Proved** (Fermat descent on $n = 2 \cdot 7^{6t+2}$) | `comparator-arxiv-2608-27697.json` | [presencis.dev/proofs/arxiv-2608-27697](https://presencis.dev/proofs/arxiv-2608-27697/) |
+| **arXiv:2608.27697 (Conj. 12)** | `Arxiv260827697.infinite_sporadic_no_triangular_pair` | **Proved** (Fermat descent on $n = 2 \cdot 7^{6t+2}$) | `comparator-arxiv-2608-27697.json` | [presencis.dev/proofs/arxiv-2608-27697](https://presencis.dev/proofs/arxiv-2608-27697/) |
 | **Erdős Problem 895 (Hindman)** | `Erdos895.erdos_895.variants.hindman` | **Proved** (Hajnal 1995 for all $k \ge 1$) | `comparator-erdos-895-hindman.json` | [presencis.dev/proofs/erdos-895](https://presencis.dev/proofs/erdos-895/) |
 | **Erdős Problem 1032 (5-Critical)** | `Erdos1032.erdos_1032.variants.five` | **Proved** ($\delta(G) \ge n/150$) | `comparator-erdos-1032-five.json` | [presencis.dev/proofs/erdos-1032](https://presencis.dev/proofs/erdos-1032/) |
 | **Erdős Problem 62 (Large Girth)** | `¬ Erdos62.erdos_62.variants.large_girth` | **Disproved** ($\aleph_1$-chromatic tagged arc graph) | `comparator-erdos-62-large-girth.json` | [presencis.dev/proofs/erdos-62](https://presencis.dev/proofs/erdos-62/) |
-| **arXiv:2605.14229 (Problem 7)** | `Arxiv.«2605.14229».lm_diameter_attains_gap_bound` | **Proved** (Exact greedy gap bound for all $n \ge 1$) | `comparator-arxiv-2605-14229.json` | [presencis.dev/proofs/arxiv-2605-14229](https://presencis.dev/proofs/arxiv-2605-14229/) |
+| **arXiv:2605.14229 (Problem 7)** | `Arxiv260514229.lm_diameter_attains_gap_bound` | **Proved** (Exact greedy gap bound for all $n \ge 1$) | `comparator-arxiv-2605-14229.json` | [presencis.dev/proofs/arxiv-2605-14229](https://presencis.dev/proofs/arxiv-2605-14229/) |
 
 ## Building & Verifying
 
