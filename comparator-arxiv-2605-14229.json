@@ -2,7 +2,7 @@
   "challenge_module": "ChallengeArxiv260514229",
   "solution_module": "SolutionArxiv260514229",
   "theorem_names": [
-    "Arxiv.\u00ab2605.14229\u00bb.lm_diameter_attains_gap_bound"
+    "Arxiv260514229.lm_diameter_attains_gap_bound"
   ],
   "definition_names": [],
   "permitted_axioms": [
