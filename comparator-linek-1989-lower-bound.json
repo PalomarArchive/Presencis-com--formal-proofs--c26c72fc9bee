@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ChallengeLinekLowerBound",
+  "solution_module": "SolutionLinekLowerBound",
+  "theorem_names": [
+    "LinekLowerBound.linek_lower_bound_pow8",
+    "LinekLowerBound.linek_lower_bound_rpow"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

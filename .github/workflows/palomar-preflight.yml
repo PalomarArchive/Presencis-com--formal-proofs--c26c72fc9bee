@@ -60,3 +60,25 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"comparator-arxiv-2605-14229.json","formalization_metadata_path":"palomar/arxiv-2605-14229/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  preflight-arxiv-2201-04225:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: pre220104225
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator-arxiv-2201-04225.json","formalization_metadata_path":"palomar/arxiv-2201-04225/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  preflight-linek-1989-lower-bound:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: prelinek1989
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator-linek-1989-lower-bound.json","formalization_metadata_path":"palomar/linek-1989-lower-bound/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

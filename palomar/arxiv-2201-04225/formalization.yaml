@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of Barrett–Evans–Hall–Kempton (arXiv:2201.04225) Conjecture 1: Lower bound on algebraic connectivity via eccentricity"
+  description: >-
+    A complete, self-contained Lean 4 proof of Conjecture 1 from Barrett, Evans, Hall, and Kempton
+    (arXiv:2201.04225; Linear Algebra and its Applications 648, 2022, pp. 104–132), establishing
+    that for every finite simple graph G on n >= 2 vertices with D(G) = {v | ecc(v) >= 3} and
+    k = |D(G)|/2, the algebraic connectivity satisfies
+    lambda_2(G) >= ((n - k + 1) - sqrt((n - k + 1)^2 - 4(n - 2k))) / 2.
+    For connected G with 0 < lambda < 1 and C = V \ D nonempty, rescaling a Fiedler eigenvector to
+    maximum a and minimum -b with a + b = 2, partitioning V at threshold h = ((1 - lambda)a - (1 - lambda)b)/(2 - lambda),
+    and assigning each v in C one crossing edge into N[w] or N[u] yields the central cut estimate
+    F - lambda * sum_{v in C} q_v >= (|C| - lambda)(1 - lambda) via matching control of doubly selected edges
+    against the extremal eigenvector equations at u and w. Combining with F - lambda * sum_{v in C} q_v = lambda * sum_{v in D} q_v <= k * lambda
+    yields lambda^2 - (n - k + 1) * lambda + (n - 2k) <= 0 and the theorem.
+  authors:
+    - "Scott Brown"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Scott Brown"
+
+classification:
+  arxiv: ["math.CO", "math.SP"]
+  msc2020: ["05C50", "05C12"]
+
+sources:
+  - title: "New conjectures on algebraic connectivity and the Laplacian spread of graphs"
+    authors:
+      - "Wayne Barrett"
+      - "Emily J. Evans"
+      - "H. Tracy Hall"
+      - "Mark Kempton"
+    id: "arXiv:2201.04225"
+    type: paper
+    location: "Conjecture 1 (also Linear Algebra Appl. 648 (2022), 104–132)"
+    relationship: other
+    note: >-
+      Original conjecture tracked as open in google-deepmind/formal-conjectures
+      (FormalConjectures/Arxiv/2201.04225/AlgebraicConnectivityEccentricity.lean).
+      Prior-art check on 2026-12-23 found resolutions only for the separate Dandelion /
+      connected-complement minimum conjectures of Barrett et al. (Bueno–Pérez), and
+      no published or registered proof of Conjecture 1; priority uncertainty regarding
+      unpublished work cannot be ruled out exhaustively.
+    author_endorsement: "not-contacted"
+  - title: "Elementary cut-and-matching proof of Barrett–Evans–Hall–Kempton Conjecture 1"
+    type: original-proof
+    relationship: other
+    note: >-
+      Original machine-checked Lean 4 proof produced at Presencis Ltd, using zero sorry,
+      zero native_decide, and strictly the three standard axioms
+      [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Complete Lean 4 proof of `Arxiv220104225.algebraic_connectivity_lower_bound` matching
+    `FormalConjectures/Arxiv/2201.04225/AlgebraicConnectivityEccentricity.lean` verbatim
+    (under canonical ASCII namespace `Arxiv220104225`). Zero sorry, zero native_decide,
+    standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Arxiv220104225.algebraic_connectivity_lower_bound"
+      file: "SolutionArxiv220104225.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-arxiv-2201-04225.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted mathematical discovery and Lean 4 formalization"]
+      tool_setup: >-
+        AI-assisted proof discovery and Lean 4 formalization directed, audited,
+        and verified by Scott Brown (Presencis Ltd) on leanprover/lean4:v4.36.0
+        with Mathlib v4.36.0.
+  notes: >-
+    AI models assisted with proof discovery and Lean 4 formalization under human
+    direction by Scott Brown (Presencis Ltd), with full Lean 4 kernel and Comparator
+    verification against standard axioms only.
+
+review:
+  status: "ai-reviewed"
+  reviewers: []
+  notes: >-
+    No external human referee review yet; fully kernel-verified in Lean 4.36.0
+    against standard axioms only with zero native_decide.
+
+acknowledgements: "Mathlib4 contributors, the Lean 4 team, and Google DeepMind Formal Conjectures."

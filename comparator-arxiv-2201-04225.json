@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ChallengeArxiv220104225",
+  "solution_module": "SolutionArxiv220104225",
+  "theorem_names": [
+    "Arxiv220104225.algebraic_connectivity_lower_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Unconditional Ω(N^(5/8)) lower bound on tree independent set counts (Linek 1989 Problem)"
+  description: >-
+    A complete, self-contained Lean 4 proof establishing that for every integer N >= 84,
+    the number I(N) of distinct positive integers n <= N equal to the number of independent
+    vertex sets of some finite tree satisfies ((N : R) / 84)^5 <= I(N)^8 and hence
+    I(N) >= (1/16) * N^(5/8). Constructed via an explicit 5-branch caterpillar grammar and
+    exact rational weights summing to 1 with w_k^4 * C_k^5 <= 1. This improves the previous
+    published unconditional bound I(N) >> N^0.1966 and conditional bound I(N) >> N^(1/2)
+    (Chan, Heilman, and Panova, arXiv:2604.19094, April 2026); Linek's full asymptotic
+    conjecture (that every sufficiently large integer is realized) remains open.
+  authors:
+    - "Scott Brown"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Scott Brown"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05C05", "05C69", "11B75"]
+
+sources:
+  - title: "Bipartite graphs can have any number of independent sets"
+    authors:
+      - "Václav Linek"
+    id: "doi:10.1016/0012-365X(89)90233-1"
+    type: paper
+    location: "Discrete Mathematics 76 (1989), 131–136 (open problem for trees)"
+    relationship: other
+    note: >-
+      Original problem asking whether every sufficiently large positive integer is the number
+      of independent sets of some finite tree, tracked in google-deepmind/formal-conjectures
+      (FormalConjectures/Arxiv/2311.15334/LinekProblem.lean). This submission proves a new
+      unconditional lower bound on the counting function I(N); the full conjecture remains open.
+    author_endorsement: "not-contacted"
+  - title: "Independent sets of trees and Linek's problem"
+    authors:
+      - "Swee Hong Chan"
+      - "Steven Heilman"
+      - "Greta Panova"
+    id: "arXiv:2604.19094"
+    type: paper
+    location: "Unconditional N^0.1966 and conditional N^(1/2) lower bounds on I(N)"
+    relationship: other
+    note: >-
+      Prior published lower bounds on I(N) (April 2026). Literature search on 2026-12-23
+      found no published unconditional bound exceeding N^(5/8); priority uncertainty regarding
+      unpublished work cannot be ruled out exhaustively.
+    author_endorsement: "not-contacted"
+  - title: "Elementary 5-branch caterpillar proof of I(N) >= (1/16) * N^(5/8) for all N >= 84"
+    type: original-proof
+    relationship: other
+    note: >-
+      Original machine-checked Lean 4 proof produced at Presencis Ltd, using zero sorry,
+      zero native_decide, and strictly the three standard axioms
+      [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Complete Lean 4 proof of `LinekLowerBound.linek_lower_bound_pow8` and
+    `LinekLowerBound.linek_lower_bound_rpow` proving I(N) >= (1/16) * N^(5/8) for all N >= 84.
+    Does not claim to resolve Linek's full conjecture (that all sufficiently large integers
+    are realized). Zero sorry, zero native_decide, standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "LinekLowerBound.linek_lower_bound_pow8"
+      file: "SolutionLinekLowerBound.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-linek-1989-lower-bound.json"
+    - declaration: "LinekLowerBound.linek_lower_bound_rpow"
+      file: "SolutionLinekLowerBound.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-linek-1989-lower-bound.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted mathematical discovery and Lean 4 formalization"]
+      tool_setup: >-
+        AI-assisted proof discovery and Lean 4 formalization directed, audited,
+        and verified by Scott Brown (Presencis Ltd) on leanprover/lean4:v4.36.0
+        with Mathlib v4.36.0.
+  notes: >-
+    AI models assisted with proof discovery and Lean 4 formalization under human
+    direction by Scott Brown (Presencis Ltd), with full Lean 4 kernel and Comparator
+    verification against standard axioms only.
+
+review:
+  status: "ai-reviewed"
+  reviewers: []
+  notes: >-
+    No external human referee review yet; fully kernel-verified in Lean 4.36.0
+    against standard axioms only with zero native_decide.
+
+acknowledgements: "Mathlib4 contributors, the Lean 4 team, and Google DeepMind Formal Conjectures."
