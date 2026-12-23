@@ -67,14 +67,15 @@ sources:
 
 status:
   scope: >-
-    Complete Lean 4 proof of `Arxiv.«2603.05100».no_minimally_tough_chordal_above_one`,
-    matching `FormalConjectures/Arxiv/2603.05100/MinimallyToughChordal.lean` verbatim.
+    Complete Lean 4 proof of `Arxiv260305100.no_minimally_tough_chordal_above_one`,
+    matching `FormalConjectures/Arxiv/2603.05100/MinimallyToughChordal.lean` verbatim
+    (using canonical namespace `Arxiv260305100` for Comparator compatibility).
     Zero sorry, zero native_decide, standard axioms only.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
-    - declaration: "Arxiv.«2603.05100».no_minimally_tough_chordal_above_one"
+    - declaration: "Arxiv260305100.no_minimally_tough_chordal_above_one"
       file: "SolutionArxiv260305100.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]

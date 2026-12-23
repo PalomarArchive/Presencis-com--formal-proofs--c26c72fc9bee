@@ -8,7 +8,7 @@ public import PresencisProofs.Arxiv260305100.Accounting
 # Rooted Accounting, Uniform Induction `E_J ≥ 1`, and Final Proof of `arXiv:2603.05100`
 
 Implements Sections 5, 6, 7, and 8 of the clique-tree simultaneous restoration proof, culminating
-in `Arxiv.«2603.05100».no_minimally_tough_chordal_above_one`:
+in `Arxiv260305100.no_minimally_tough_chordal_above_one`:
   no finite non-complete chordal graph is minimally `t`-tough for any real `t > 1`.
 -/
 
@@ -2338,7 +2338,7 @@ end Induction
 
 end PresencisProofs.Arxiv260305100
 
-namespace Arxiv.«2603.05100»
+namespace Arxiv260305100
 
 open SimpleGraph Mathoverflow210811 PresencisProofs.Arxiv260305100
 
@@ -2354,4 +2354,4 @@ theorem no_minimally_tough_chordal_above_one :
   obtain ⟨CT⟩ := exists_cliqueTree G hChordal hconn ⟨a⟩
   exact contradiction_at_root CT ht hMinTough.1.1 hMinTough.2 hnc
 
-end Arxiv.«2603.05100»
+end Arxiv260305100

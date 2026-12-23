@@ -8,7 +8,8 @@ public import Mathlib
 # Challenge: No Minimally `t`-Tough Chordal Graphs for `t > 1` (`arXiv:2603.05100`)
 
 Verbatim statement of `FormalConjectures/Arxiv/2603.05100/MinimallyToughChordal.lean`
-(`Arxiv.«2603.05100».no_minimally_tough_chordal_above_one`), using the exact definitions of
+(`Arxiv260305100.no_minimally_tough_chordal_above_one`, matching upstream
+`Arxiv.«2603.05100».no_minimally_tough_chordal_above_one`), using the exact definitions of
 `SimpleGraph.IsChordal` from `FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Chordal.lean`
 and `Mathoverflow210811.numComponents`, `IsTough`, `HasToughness`, `IsMinimallyTough` from
 `FormalConjectures/Mathoverflow/210811.lean`.
@@ -52,7 +53,7 @@ def IsMinimallyTough (G : SimpleGraph V) (t : ℝ) : Prop :=
 
 end Mathoverflow210811
 
-namespace Arxiv.«2603.05100»
+namespace Arxiv260305100
 
 open SimpleGraph Mathoverflow210811
 
@@ -63,4 +64,4 @@ theorem no_minimally_tough_chordal_above_one :
       ∀ t : ℝ, 1 < t → ¬ IsMinimallyTough G t := by
   sorry
 
-end Arxiv.«2603.05100»
+end Arxiv260305100

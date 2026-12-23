@@ -2,7 +2,7 @@
   "challenge_module": "ChallengeArxiv260305100",
   "solution_module": "SolutionArxiv260305100",
   "theorem_names": [
-    "Arxiv.«2603.05100».no_minimally_tough_chordal_above_one"
+    "Arxiv260305100.no_minimally_tough_chordal_above_one"
   ],
   "definition_names": [],
   "permitted_axioms": [
