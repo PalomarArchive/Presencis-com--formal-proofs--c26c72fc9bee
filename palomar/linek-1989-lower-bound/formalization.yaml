@@ -93,10 +93,23 @@ automation:
     verification against standard axioms only.
 
 review:
-  status: "ai-reviewed"
-  reviewers: []
+  status: "self-assessed"
+  reviewers:
+    - "Scott Brown"
   notes: >-
-    No external human referee review yet; fully kernel-verified in Lean 4.36.0
-    against standard axioms only with zero native_decide.
+    Self-assessed by the author: the 5-branch caterpillar grammar, rational weight inequalities,
+    and asymptotic lower bound I(N) >= (1/16) * N^(5/8) for all N >= 84 were independently
+    checked computationally and audited against the published literature, then mechanically
+    verified by the Lean 4.36.0 kernel and Palomar Comparator against standard axioms only
+    (zero sorry, zero native_decide). No external human referee review yet.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2311.15334/LinekProblem.lean"
+    relationship: "other"
+    note: >-
+      Upstream Lean 4 statement of Linek's full asymptotic conjecture in Google DeepMind's
+      Formal Conjectures (Arxiv.«2311.15334».conjecture_1). This submission proves a new
+      unconditional quantitative lower bound on the corresponding tree independent-set counting
+      function; the full conjecture remains open.
 
 acknowledgements: "Mathlib4 contributors, the Lean 4 team, and Google DeepMind Formal Conjectures."

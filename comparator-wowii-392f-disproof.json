@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ChallengeWowii392fDisproof",
+  "solution_module": "SolutionWowii392fDisproof",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture392f.conjecture392f_false"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

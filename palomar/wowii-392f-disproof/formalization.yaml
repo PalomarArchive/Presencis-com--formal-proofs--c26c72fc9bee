@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Written on the Wall II Conjecture 392f via a 33-vertex minimum-degree-1 counterexample"
+  description: >-
+    A complete, self-contained Lean 4 disproof of Written on the Wall II Conjecture 392f
+    (FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean, conjecture392f).
+    While the minimum-degree-at-least-2 case holds (PALOMAR-2026-12-12-000003), the full
+    conjecture fails for connected graphs of minimum degree 1. We construct an explicit
+    connected 33-vertex, 44-edge graph G33 formed by taking three disjoint copies of K_{3,3}
+    with one edge subdivided three times (u - y - x - z - v), joining their middle subdivision
+    vertices x^(i) to a hub t, and attaching t to the center h of a 5-vertex path l1 - p1 - h - p2 - l2.
+    For G33 we prove gamma_2(G33) >= 18 (exact value 18), mu(G33) <= 15 (exact value 15),
+    mu(G33[N(A_2)]) = 0 (N(A_2) is an independent set), and |X| = 2 (X = {l1, l2}), yielding
+    the strict violation 18 > 15 + 0 + 2 = 17.
+  authors:
+    - "Scott Brown"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Scott Brown"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C70"]
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc (Conjecture 392f)"
+    authors:
+      - "Ermelinda DeLaViña"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: other
+    location: "Conjecture 392f"
+    relationship: other
+    note: >-
+      Original conjecture tracked as open in google-deepmind/formal-conjectures
+      (FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean). The minDegree >= 2
+      variant was registered in PALOMAR-2026-12-12-000003; prior-art check on 2026-12-23
+      found no published or registered disproof of the full delta = 1 conjecture; priority
+      uncertainty regarding unpublished work cannot be ruled out exhaustively.
+    author_endorsement: "not-contacted"
+  - title: "Explicit 33-vertex counterexample to Written on the Wall II Conjecture 392f"
+    type: original-proof
+    relationship: other
+    note: >-
+      Original machine-checked Lean 4 disproof produced at Presencis Ltd, using zero sorry,
+      zero native_decide, and strictly the three standard axioms
+      [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Complete Lean 4 disproof of `WrittenOnTheWallII.GraphConjecture392f.conjecture392f_false`,
+    negating `FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean` verbatim.
+    Zero sorry, zero native_decide, standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture392f.conjecture392f_false"
+      file: "SolutionWowii392fDisproof.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-wowii-392f-disproof.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted mathematical discovery and Lean 4 formalization"]
+      tool_setup: >-
+        AI-assisted counterexample discovery and Lean 4 formalization directed, audited,
+        and verified by Scott Brown (Presencis Ltd) on leanprover/lean4:v4.36.0
+        with Mathlib v4.36.0.
+  notes: >-
+    AI models assisted with counterexample construction and Lean 4 formalization under human
+    direction by Scott Brown (Presencis Ltd), with full Lean 4 kernel and Comparator
+    verification against standard axioms only.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Scott Brown"
+  notes: >-
+    Self-assessed by the author: the 33-vertex counterexample G33, infinite family G_k,
+    and all invariants (gamma_2 = 18, mu = 15, mu(G[N(A_2)]) = 0, |X| = 2) were independently
+    verified in Python, audited against FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean
+    and FormalConjecturesForMathlib verbatim, and mechanically verified by the Lean 4.36.0 kernel
+    and Palomar Comparator against standard axioms only (zero sorry, zero native_decide).
+    No external human referee review yet.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean"
+    relationship: "adapts"
+    note: >-
+      Upstream Lean 4 statement of Written on the Wall II Conjecture 392f in Google DeepMind's
+      Formal Conjectures (WrittenOnTheWallII.GraphConjecture392f.conjecture392f). This submission
+      negates that exact statement verbatim (using the exact definitions of matchingNumber,
+      IsKDominating, and kDominationNumber from FormalConjecturesForMathlib) and supplies a
+      complete machine-checked disproof.
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000003"
+    relationship: "other"
+    note: >-
+      Prior Palomar-registered proof of the restricted minDegree >= 2 variant
+      (conjecture392f.variants.minDegree_ge_two). This submission resolves the full unrestricted
+      conjecture negatively by constructing a connected minimum-degree-1 counterexample.
+
+acknowledgements: "Mathlib4 contributors, the Lean 4 team, and Google DeepMind Formal Conjectures."

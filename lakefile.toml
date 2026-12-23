@@ -8,7 +8,8 @@ defaultTargets = [
   "ChallengeErdos62LargeGirth", "SolutionErdos62LargeGirth",
   "ChallengeArxiv260514229", "SolutionArxiv260514229",
   "ChallengeArxiv220104225", "SolutionArxiv220104225",
-  "ChallengeLinekLowerBound", "SolutionLinekLowerBound"
+  "ChallengeLinekLowerBound", "SolutionLinekLowerBound",
+  "ChallengeWowii392fDisproof", "SolutionWowii392fDisproof"
 ]
 
 [leanOptions]
@@ -78,3 +79,11 @@ roots = ["ChallengeLinekLowerBound"]
 [[lean_lib]]
 name = "SolutionLinekLowerBound"
 roots = ["SolutionLinekLowerBound"]
+
+[[lean_lib]]
+name = "ChallengeWowii392fDisproof"
+roots = ["ChallengeWowii392fDisproof"]
+
+[[lean_lib]]
+name = "SolutionWowii392fDisproof"
+roots = ["SolutionWowii392fDisproof"]

@@ -15,6 +15,7 @@ Every proof uses **zero `sorry`**, **zero `native_decide`**, and strictly the th
 | **arXiv:2605.14229 (Problem 7)** | `Arxiv260514229.lm_diameter_attains_gap_bound` | **Proved** (Exact greedy gap bound for all $n \ge 1$) | `comparator-arxiv-2605-14229.json` | [presencis.dev/proofs/arxiv-2605-14229](https://presencis.dev/proofs/arxiv-2605-14229/) |
 | **arXiv:2201.04225 (Conj. 1)** | `Arxiv220104225.algebraic_connectivity_lower_bound` | **Proved** (Unconditional Fiedler cut-and-matching bound for all $n \ge 2$) | `comparator-arxiv-2201-04225.json` | [presencis.dev/proofs/arxiv-2201-04225](https://presencis.dev/proofs/arxiv-2201-04225/) |
 | **Linek 1989 (`arXiv:2311.15334`)** | `LinekLowerBound.linek_lower_bound_rpow` | **New Unconditional Lower Bound** ($I(N) \ge \frac{1}{16} N^{5/8}$ for all $N \ge 84$, improving `arXiv:2604.19094`'s $N^{0.1966}$) | `comparator-linek-1989-lower-bound.json` | [presencis.dev/proofs/linek-1989](https://presencis.dev/proofs/linek-1989/) |
+| **WOWII Conjecture 392f ($\delta = 1$)** | `WrittenOnTheWallII.GraphConjecture392f.conjecture392f_false` | **Disproved** (Explicit 33-vertex, 44-edge $\delta = 1$ counterexample $G_{33}$ with $\gamma_2 = 18 > 15 + 0 + 2 = 17$) | `comparator-wowii-392f-disproof.json` | [presencis.dev/proofs/wowii-392f](https://presencis.dev/proofs/wowii-392f/) |
 
 ## Building & Verifying
 
