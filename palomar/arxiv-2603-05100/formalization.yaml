@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "No finite non-complete chordal graph is minimally t-tough for any t > 1"
+  description: >-
+    A complete, self-contained Lean 4 proof of Conjecture 1.2 of Dallard, Katona, Milanič,
+    and Varga (2022) for the open range t > 1, as posed in Gollin, Milanič, and Ogrin
+    (arXiv:2603.05100) and tracked in google-deepmind/formal-conjectures
+    (FormalConjectures/Arxiv/2603.05100/MinimallyToughChordal.lean,
+    no_minimally_tough_chordal_above_one). We prove the stronger theorem that for every real
+    t > 1, every finite non-complete t-tough chordal graph contains an edge whose deletion
+    preserves t-toughness. The proof combines an edge-deletion isolation lemma for simplicial
+    neighborhoods, clique-tree cut-slack accounting, pairwise disjointness of leaf separators,
+    a simultaneous restoration bound |Z| <= Delta(U_L(x,y)) < t + 1, and a uniform rooted
+    induction establishing E_J >= 1 for every downward subtree J, contradicting Delta(W) < t + 1
+    at an internal root.
+  authors:
+    - "Scott Brown"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Scott Brown"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C40", "05C75"]
+
+sources:
+  - title: "Minimal toughness in subclasses of weakly chordal graphs"
+    authors:
+      - "J. Pascal Gollin"
+      - "Martin Milanič"
+      - "Laura Ogrin"
+    id: "arXiv:2603.05100"
+    type: preprint
+    location: "Section 1 (Conjecture 1.2 for t > 1)"
+    relationship: other
+    note: >-
+      Open conjecture originally posed by Dallard, Katona, Milanič, and Varga (arXiv:2210.00383,
+      Conjecture 1.2), resolved for 1/2 < t <= 1 by Katona and Varga, and left open for general
+      chordal graphs with t > 1 in Gollin, Milanič, and Ogrin (March 2026, arXiv:2603.05100).
+      Prior-art check on arXiv, Palomar Registry, and google-deepmind/formal-conjectures on
+      2026-12-23 found no published or registered proof of the t > 1 chordal case; priority
+      uncertainty regarding unpublished work cannot be ruled out exhaustively.
+    author_endorsement: "not-contacted"
+  - title: "On minimally tough chordal graphs"
+    authors:
+      - "Clément Dallard"
+      - "Gyula Y. Katona"
+      - "Martin Milanič"
+      - "Kitti Varga"
+    id: "arXiv:2210.00383"
+    type: preprint
+    location: "Conjecture 1.2"
+    relationship: other
+    note: >-
+      Original source of the conjecture that no non-complete chordal graph is minimally t-tough
+      for any t > 1/2.
+    author_endorsement: "not-contacted"
+  - title: "Clique-tree simultaneous restoration proof of no minimally t-tough chordal graphs for t > 1"
+    type: original-proof
+    relationship: other
+    note: >-
+      Original machine-checked Lean 4 proof produced at Presencis Ltd, using zero sorry,
+      zero native_decide, and strictly the three standard axioms
+      [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Complete Lean 4 proof of `Arxiv.«2603.05100».no_minimally_tough_chordal_above_one`,
+    matching `FormalConjectures/Arxiv/2603.05100/MinimallyToughChordal.lean` verbatim.
+    Zero sorry, zero native_decide, standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Arxiv.«2603.05100».no_minimally_tough_chordal_above_one"
+      file: "SolutionArxiv260305100.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-arxiv-2603-05100.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted mathematical discovery and Lean 4 formalization"]
+      tool_setup: >-
+        AI-assisted proof discovery and Lean 4 formalization directed, audited, and verified
+        by Scott Brown (Presencis Ltd) on leanprover/lean4:v4.36.0 with Mathlib v4.36.0.
+  notes: >-
+    AI models assisted with proof discovery and Lean 4 formalization under human direction
+    by Scott Brown (Presencis Ltd), with full Lean 4 kernel and Comparator verification
+    against standard axioms only.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Scott Brown"
+  notes: >-
+    Self-assessed by the author: every lemma of the clique-tree simultaneous restoration proof
+    (Dirac/Buneman clique tree, Isolation Lemma, cut-slack accounting, pairwise disjoint leaf
+    separators, simultaneous restoration bound, rooted induction E_J >= 1, and root contradiction)
+    was independently audited line by line, matched verbatim against FormalConjectures definitions,
+    and mechanically verified by the Lean 4.36.0 kernel and Palomar Comparator against standard
+    axioms only (zero sorry, zero native_decide). No external human referee review yet.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2603.05100/MinimallyToughChordal.lean"
+    relationship: "adapts"
+    note: >-
+      Upstream Lean 4 statement in Google DeepMind's Formal Conjectures
+      (`Arxiv.«2603.05100».no_minimally_tough_chordal_above_one`). This submission reproduces
+      the exact statement and supporting definitions (`SimpleGraph.IsChordal`,
+      `Mathoverflow210811.IsMinimallyTough`) verbatim and provides a complete machine-checked proof.
+
+acknowledgements: "Mathlib4 contributors, the Lean 4 team, and Google DeepMind Formal Conjectures."
