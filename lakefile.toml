@@ -11,7 +11,8 @@ defaultTargets = [
   "ChallengeLinekLowerBound", "SolutionLinekLowerBound",
   "ChallengeWowii392fDisproof", "SolutionWowii392fDisproof",
   "ChallengeArxiv260305100", "SolutionArxiv260305100",
-  "ChallengeArxiv260316004", "SolutionArxiv260316004"
+  "ChallengeArxiv260316004", "SolutionArxiv260316004",
+  "ChallengeArxiv240813346", "SolutionArxiv240813346"
 ]
 
 [leanOptions]
@@ -105,3 +106,11 @@ roots = ["ChallengeArxiv260316004"]
 [[lean_lib]]
 name = "SolutionArxiv260316004"
 roots = ["SolutionArxiv260316004"]
+
+[[lean_lib]]
+name = "ChallengeArxiv240813346"
+roots = ["ChallengeArxiv240813346"]
+
+[[lean_lib]]
+name = "SolutionArxiv240813346"
+roots = ["SolutionArxiv240813346"]

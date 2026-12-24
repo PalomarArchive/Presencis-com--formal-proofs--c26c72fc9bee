@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ChallengeArxiv240813346",
+  "solution_module": "SolutionArxiv240813346",
+  "theorem_names": [
+    "Arxiv240813346.oddCount_three_ge_distinctCount_three"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

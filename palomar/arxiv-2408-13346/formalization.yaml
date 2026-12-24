@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Resolution of Ballantine-Beck-Merca Conjecture 1(ii): o_3(n) >= d_3(n) for all n >= 21 (arXiv:2408.13346)"
+  description: >-
+    A complete, self-contained Lean 4 proof of Conjecture 1(ii) from Cristina Ballantine,
+    George Beck, and Mircea Merca (arXiv:2408.13346), tracked in
+    google-deepmind/formal-conjectures
+    (FormalConjectures/Arxiv/2408.13346/PartitionsElementarySymmetric.lean,
+    oddCount_three_ge_distinctCount_three). For every integer n >= 21, the number o_3(n) of
+    degree-3 elementary-symmetric partition images pre_3(lambda) having all odd parts is at
+    least the number d_3(n) having all distinct parts. The proof is completely elementary and
+    uses no complex analysis or Hardy-Ramanujan asymptotics: (1) on odd partitions with at least
+    two parts equal to 1, pre_3 is injective by strong induction on part size, yielding
+    o_3(n) >= q(n - 2); (2) partitioning N+ into disjoint pairs {a, 2a} indexed by
+    A = {a : v_2(a) even}, any partition of length >= 5 with distinct pre_3 contains at most
+    one such pair, and exact cancellation of length <= 3 terms gives d_3(n) <= g_<=1(n) + floor(n/6);
+    (3) an elementary recurrence induction from m q(m) = sum sigma_odd(k) q(m - k) yields
+    q(m) >= c exp(alpha sqrt(m)), while an elementary shift-maximum injection and AM-GM Markov
+    bound yield g_<=1(n) <= (e^{2t} - 1)(1 + 1/(9t)) exp(nt + 2 pi^2 / (27 t)), separating the
+    two for all large n; (4) finite ranges are closed by certified Kronecker polynomial
+    verification and Selfridge-Straus power-sum injectivity (for 21 <= n <= 76).
+  authors:
+    - "Scott Brown"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Scott Brown"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05A17", "11P81"]
+
+sources:
+  - title: "Partitions and elementary symmetric polynomials - an experimental approach"
+    authors:
+      - "Cristina Ballantine"
+      - "George Beck"
+      - "Mircea Merca"
+    id: "arXiv:2408.13346"
+    type: preprint
+    location: "Conjecture 1 (ii)"
+    relationship: other
+    note: >-
+      Open conjecture posed by Ballantine, Beck, and Merca (August 2024, arXiv:2408.13346).
+      Prior-art check on arXiv, Palomar Registry, and google-deepmind/formal-conjectures on
+      2026-12-24 found no published or registered proof of Conjecture 1(ii) (while Conjecture 2
+      and Conjecture 1(i) were proved by Li, arXiv:2508.00971, and Conjecture 3 was disproved
+      in arXiv:2606.00420); priority uncertainty regarding unpublished work cannot be ruled out
+      exhaustively.
+    author_endorsement: "not-contacted"
+  - title: "Elementary resolution of Ballantine-Beck-Merca Conjecture 1(ii) for all n >= 21"
+    type: original-proof
+    relationship: other
+    note: >-
+      Original machine-checked Lean 4 proof produced at Presencis Ltd, using zero sorry,
+      zero native_decide, and strictly the three standard axioms
+      [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Complete Lean 4 proof of `Arxiv240813346.oddCount_three_ge_distinctCount_three`, matching
+    `FormalConjectures/Arxiv/2408.13346/PartitionsElementarySymmetric.lean` verbatim
+    (using canonical namespace `Arxiv240813346` for Comparator compatibility).
+    Zero sorry, zero native_decide, standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Arxiv240813346.oddCount_three_ge_distinctCount_three"
+      file: "SolutionArxiv240813346.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-arxiv-2408-13346.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted mathematical discovery and Lean 4 formalization"]
+      tool_setup: >-
+        AI-assisted proof discovery and Lean 4 formalization directed, audited, and verified
+        by Scott Brown (Presencis Ltd) on leanprover/lean4:v4.36.0 with Mathlib v4.36.0.
+  notes: >-
+    AI models assisted with proof discovery and Lean 4 formalization under human direction
+    by Scott Brown (Presencis Ltd), with full Lean 4 kernel and Comparator verification
+    against standard axioms only.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Scott Brown"
+  notes: >-
+    Self-assessed by the author: every step of the proof (m_1 >= 2 pre_3 injectivity,
+    disjoint {a, 2a} pairing and exact cancellation d_3(n) <= g_<=1(n) + floor(n/6),
+    Euler recurrence lower bound, shift-maximum Markov upper bound, Selfridge-Straus
+    Vandermonde injectivity, and Kronecker finite certification) was independently audited
+    line by line, matched verbatim against FormalConjectures definitions, and mechanically
+    verified by the Lean 4.36.0 kernel and Palomar Comparator against standard axioms only
+    (zero sorry, zero native_decide). No external human referee review yet.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2408.13346/PartitionsElementarySymmetric.lean"
+    relationship: "adapts"
+    note: >-
+      Upstream Lean 4 statement in Google DeepMind's Formal Conjectures
+      (`Arxiv.«2408.13346».oddCount_three_ge_distinctCount_three`). This submission reproduces
+      all definitions and the theorem statement verbatim and provides a complete machine-checked
+      proof.
+
+acknowledgements: "Mathlib4 contributors, the Lean 4 team, and Google DeepMind Formal Conjectures."
