@@ -7,15 +7,15 @@ project:
     A complete, self-contained Lean 4 proof of Conjecture 2.9 (and its second-player-wins
     corollary) from Henning Ulfarsson (arXiv:2603.16004), tracked in
     google-deepmind/formal-conjectures (FormalConjectures/Arxiv/2603.16004/PermutationAvoidanceGame.lean,
-    reverse_strategy_wins and second_player_wins). For every pattern length k >= 3 and every
-    n >= k + (k + 1)^2 * (k - 1)^2 + 1, the move-by-move reverse strategy wins for Player II in
-    the permutation avoidance game PAP on S_n, and hence S_n is a P-position. The proof replaces
-    finite-k witness-family casework with a uniform one-point monotone-inflation minimality
-    argument: given a legal move p from Av_n(F) for reverse-closed F, pigeonhole and
-    Erdos-Szekeres extract an F-avoiding one-point monotone inflation containing p with at most
-    k outside points; minimizing the number of outside points forces any copy of p in either the
-    inflation or its reversal to use all outside points, whence a copy of p in the reversal would
-    imply p = rev(p), impossible for k >= 2.
+    reverse_strategy_wins and second_player_wins). Both compared Lean theorems establish that
+    for every pattern length k >= 3 and all sufficiently large n, the move-by-move reverse
+    strategy wins for Player II in the permutation avoidance game PAP on S_n, and hence S_n
+    is a P-position. Our new uniform proof replaces finite-k witness-family casework with a
+    one-point monotone-inflation minimality argument: given a legal move p from Av_n(F) for
+    reverse-closed F, pigeonhole and Erdos-Szekeres extract an F-avoiding one-point monotone
+    inflation containing p with at most k outside points; minimizing the number of outside
+    points forces any copy of p in either the inflation or its reversal to use all outside
+    points, whence a copy of p in the reversal would imply p = rev(p), impossible for k >= 2.
   authors:
     - "Scott Brown"
   license: "Apache-2.0"
@@ -33,22 +33,18 @@ sources:
     id: "arXiv:2603.16004"
     type: preprint
     location: "Conjecture 2.9"
-    relationship: other
+    relationship: formalizes
     note: >-
       Open conjecture posed by Henning Ulfarsson (March 2026, arXiv:2603.16004), proved in the
       paper for k = 3 and k = 4 (n >= 10) via explicit companion witness families and left open
-      for general k >= 3. Prior-art check on arXiv, Palomar Registry, and
+      for general k >= 3. This submission provides a new uniform machine-checked Lean 4 proof
+      resolving Conjecture 2.9 for every k >= 3 and all sufficiently large n, using zero sorry,
+      zero native_decide, and strictly the three standard axioms
+      [propext, Classical.choice, Quot.sound]. Prior-art check on arXiv, Palomar Registry, and
       google-deepmind/formal-conjectures on 2026-12-24 found no published or registered proof of
       Conjecture 2.9 for general k; priority uncertainty regarding unpublished work cannot be
       ruled out exhaustively.
     author_endorsement: "not-contacted"
-  - title: "One-point monotone inflation minimality proof of Conjecture 2.9 of arXiv:2603.16004"
-    type: original-proof
-    relationship: other
-    note: >-
-      Original machine-checked Lean 4 proof produced at Presencis Ltd, using zero sorry,
-      zero native_decide, and strictly the three standard axioms
-      [propext, Classical.choice, Quot.sound].
 
 status:
   scope: >-

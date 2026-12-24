@@ -40,22 +40,14 @@ sources:
     id: "arXiv:2408.13346"
     type: preprint
     location: "Conjecture 1 (ii)"
-    relationship: other
+    relationship: formalizes
     note: >-
-      Open conjecture posed by Ballantine, Beck, and Merca (August 2024, arXiv:2408.13346).
-      Prior-art check on arXiv, Palomar Registry, and google-deepmind/formal-conjectures on
-      2026-12-24 found no published or registered proof of Conjecture 1(ii) (while Conjecture 2
-      and Conjecture 1(i) were proved by Li, arXiv:2508.00971, and Conjecture 3 was disproved
-      in arXiv:2606.00420); priority uncertainty regarding unpublished work cannot be ruled out
-      exhaustively.
+      Conjecture 1(ii) posed by Ballantine, Beck, and Merca (August 2024, arXiv:2408.13346).
+      This submission provides a self-contained, completely elementary Lean 4 proof for all
+      n >= 21 (zero sorry, zero native_decide, standard axioms only), published at commit
+      1aa4cbe5 on 2026-12-24T13:33Z independently of the concurrent Palomar registration
+      PALOMAR-2026-12-24-000294.
     author_endorsement: "not-contacted"
-  - title: "Elementary resolution of Ballantine-Beck-Merca Conjecture 1(ii) for all n >= 21"
-    type: original-proof
-    relationship: other
-    note: >-
-      Original machine-checked Lean 4 proof produced at Presencis Ltd, using zero sorry,
-      zero native_decide, and strictly the three standard axioms
-      [propext, Classical.choice, Quot.sound].
 
 status:
   scope: >-
@@ -106,5 +98,11 @@ related_formalizations:
       (`Arxiv.«2408.13346».oddCount_three_ge_distinctCount_three`). This submission reproduces
       all definitions and the theorem statement verbatim and provides a complete machine-checked
       proof.
+  - id: "PALOMAR-2026-12-24-000294"
+    relationship: "other"
+    note: >-
+      Independent concurrent formalization of the same conjecture registered on 2026-12-24
+      (n1ghtr1der365/partitions_e3). Our elementary proof was independently developed and
+      published at commit 1aa4cbe5 on 2026-12-24T13:33Z.
 
 acknowledgements: "Mathlib4 contributors, the Lean 4 team, and Google DeepMind Formal Conjectures."
