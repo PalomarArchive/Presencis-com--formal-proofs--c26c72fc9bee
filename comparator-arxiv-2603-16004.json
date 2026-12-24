@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ChallengeArxiv260316004",
+  "solution_module": "SolutionArxiv260316004",
+  "theorem_names": [
+    "Arxiv260316004.reverse_strategy_wins",
+    "Arxiv260316004.second_player_wins"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
