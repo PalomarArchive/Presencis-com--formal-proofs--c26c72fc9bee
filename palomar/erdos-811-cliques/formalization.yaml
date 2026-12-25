@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Resolution of the Axenovich-Clemen Conjecture on Erdos Problem 811: No K_q (q >= 4) Has the Rainbow Property"
+  description: >-
+    A complete, self-contained Lean 4 proof of the Axenovich-Clemen conjecture on Erdos Problem
+    811 (arXiv:2209.13867), tracked in google-deepmind/formal-conjectures
+    (FormalConjectures/ErdosProblems/811.lean, Erdos811.erdos_811.variants.cliques_conjecture):
+    for every integer q >= 4, the complete graph K_q does not have the rainbow property.
+    Previously solved only for q = 4 (Clemen-Wagner, arXiv:2303.15476) and for q >= 10 with
+    q = 2, 3 mod 4 (Axenovich-Clemen, arXiv:2209.13867), leaving all q = 0, 1 mod 4 (q >= 5)
+    and q = 6, 7 open. Via the lexicographic power reduction (Axenovich-Clemen Lemma 2.2), it
+    suffices for each q >= 4 to exhibit a single balanced l-coloring (l = C(q, 2)) of K_N
+    (N >= 2, N = 1 mod l) avoiding rainbow K_q. The proof closes every q >= 4 cleanly:
+    (1) for all q >= 16 with even l, a new random-permutation balanced blow-up on Fin t x Z_s
+    (t = q + 1, l_in = (q - 2)/2 for q = 0 mod 4; t = q - 2, l_in = (q + 1)/2 for q = 1 mod 4;
+    s = l - l_in, ts = (t - 1)l + 1), combining circulant internal color blocks with independent
+    permutations of the cross sum colors on each pair of parts; pure finite Finset first-moment
+    counting establishes existence of a rainbow-K_q-free balanced coloring whenever
+    (ts)^q s! < q! (s - 2 l_in + 1)^s, proved for all even-l q >= 16;
+    (2) for q = 12, 13 (l = 66, 78 = 2 mod 4), a new diametral-swap 2-factorization on K_{2l+1}
+    reduces any rainbow K_q to a single weak 2-Sidon set of size >= q - 2, contradicting
+    m^2 <= l + 3m;
+    (3) for all q >= 10 with odd l, the Axenovich-Clemen 1-factorization on K_{l+1} contradicts
+    m^2 + 1 <= l + 3m;
+    (4) the six remaining base cases are closed by pure-kernel GMP-bitmask verification (zero
+    native_decide): q = 4 on K_{13} (Clemen-Wagner), q = 5 on a new explicit balanced
+    10-coloring of K_{21}, q = 6, 7 on Axenovich-Clemen K_{16} and K_{22} modulo translation,
+    q = 8 on a new 3 x K_{19} blow-up (K_{57}) modulo affine equivalence, and q = 9 on a new
+    7 x K_{31} multiplicative-coset blow-up (K_{217}) modulo affine and reflection symmetry.
+  authors:
+    - "Scott Brown"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Scott Brown"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C35", "05C55"]
+
+sources:
+  - title: "Rainbow subgraphs in edge-colored complete graphs: answering two questions by Erdos and Tuza"
+    authors:
+      - "Maria Axenovich"
+      - "Felix Christian Clemen"
+    id: "arXiv:2209.13867"
+    type: journal-article
+    location: "Conjecture on all cliques K_q (q >= 4); Lemma 2.2 and Theorem 1.4"
+    relationship: formalizes
+    note: >-
+      Conjecture posed by Axenovich and Clemen (arXiv:2209.13867, J. Graph Theory 2024) on
+      Erdos-Tuza Problem 1 (Erdos Problem #811). Previously open for q = 6, 7 and all
+      q >= 5 with q = 0, 1 mod 4. This submission provides a complete, self-contained Lean 4
+      proof for all q >= 4 (zero sorry, zero native_decide, standard axioms only).
+    author_endorsement: "not-contacted"
+  - title: "Balanced edge-colorings avoiding rainbow cliques of size four"
+    authors:
+      - "Felix Christian Clemen"
+      - "Adam Zsolt Wagner"
+    id: "arXiv:2303.15476"
+    type: journal-article
+    location: "Theorem 1.2 (explicit K_{13} base coloring for q = 4)"
+    relationship: formalizes
+    note: >-
+      Provides the explicit balanced 6-coloring of K_{13} used for the q = 4 base case.
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete Lean 4 proof of `Erdos811.erdos_811.variants.cliques_conjecture`, matching
+    `FormalConjectures/ErdosProblems/811.lean` verbatim.
+    Zero sorry, zero native_decide, standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos811.erdos_811.variants.cliques_conjecture"
+      file: "SolutionErdos811Cliques.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-erdos-811-cliques.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted mathematical discovery and Lean 4 formalization"]
+      tool_setup: >-
+        AI-assisted proof discovery and Lean 4 formalization directed, audited, and verified
+        by Scott Brown (Presencis Ltd) on leanprover/lean4:v4.36.0 with Mathlib v4.36.0.
+  notes: >-
+    AI models assisted with proof discovery and Lean 4 formalization under human direction
+    by Scott Brown (Presencis Ltd), with full Lean 4 kernel and Comparator verification
+    against standard axioms only.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Scott Brown"
+  notes: >-
+    Self-assessed by the author: every construction and analytic bound (lexicographic power
+    reduction, weak 2-Sidon bound, random-permutation balanced blow-up with finite first-moment
+    counting, diametral-swap 2-factorization, K_{21} balanced 10-coloring, 3 x K_{19} blow-up for
+    q = 8, 7 x K_{31} coset blow-up for q = 9, and pure-kernel GMP-bitmask soundness proofs) was
+    independently audited and mechanically verified by the Lean 4.36.0 kernel and Palomar
+    Comparator against standard axioms only (zero sorry, zero native_decide). No external
+    human referee review yet.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/811.lean"
+    relationship: "adapts"
+    note: >-
+      Upstream Lean 4 statement in Google DeepMind's Formal Conjectures
+      (`Erdos811.erdos_811.variants.cliques_conjecture`). This submission reproduces all
+      definitions and the theorem statement verbatim and provides a complete machine-checked
+      proof for all q >= 4.
+  - id: "PALOMAR-2026-12-19-000293"
+    relationship: "extends"
+    note: >-
+      Prior Palomar registration proving the q = 4 case (`erdos_811.variants.k4` /
+      `erdos_811.variants.clemen_wagner`). This submission resolves the full Axenovich-Clemen
+      conjecture for every q >= 4.
+
+acknowledgements: "Mathlib4 contributors, the Lean 4 team, and Google DeepMind Formal Conjectures."

@@ -126,3 +126,14 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"comparator-arxiv-2408-13346.json","formalization_metadata_path":"palomar/arxiv-2408-13346/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  preflight-erdos-811-cliques:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: preerdos0811
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator-erdos-811-cliques.json","formalization_metadata_path":"palomar/erdos-811-cliques/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

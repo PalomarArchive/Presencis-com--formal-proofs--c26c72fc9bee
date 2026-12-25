@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ChallengeErdos811Cliques",
+  "solution_module": "SolutionErdos811Cliques",
+  "theorem_names": [
+    "Erdos811.erdos_811.variants.cliques_conjecture"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
