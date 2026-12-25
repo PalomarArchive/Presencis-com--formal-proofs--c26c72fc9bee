@@ -46,17 +46,13 @@ sources:
     location: "Unconditional N^0.1966 and conditional N^(1/2) lower bounds on I(N)"
     relationship: other
     note: >-
-      Prior published lower bounds on I(N) (April 2026). Literature search on 2026-12-23
-      found no published unconditional bound exceeding N^(5/8); priority uncertainty regarding
-      unpublished work cannot be ruled out exhaustively.
+      Prior published lower bounds on I(N) (April 2026). This submission provides a new
+      elementary 5-branch caterpillar Lean 4 proof of I(N) >= (1/16) * N^(5/8) for all N >= 84
+      (zero sorry, zero native_decide, strictly [propext, Classical.choice, Quot.sound]).
+      Prior-art check on arXiv, Palomar Registry, and google-deepmind/formal-conjectures on
+      2026-12-25 found no published or registered unconditional bound exceeding N^(5/8); priority
+      uncertainty regarding unpublished work cannot be ruled out exhaustively.
     author_endorsement: "not-contacted"
-  - title: "Elementary 5-branch caterpillar proof of I(N) >= (1/16) * N^(5/8) for all N >= 84"
-    type: original-proof
-    relationship: other
-    note: >-
-      Original machine-checked Lean 4 proof produced at Presencis Ltd, using zero sorry,
-      zero native_decide, and strictly the three standard axioms
-      [propext, Classical.choice, Quot.sound].
 
 status:
   scope: >-

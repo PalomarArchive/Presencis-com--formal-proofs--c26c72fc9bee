@@ -31,21 +31,17 @@ sources:
     id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
     type: other
     location: "Conjecture 392f"
-    relationship: other
+    relationship: formalizes
     note: >-
       Original conjecture tracked as open in google-deepmind/formal-conjectures
       (FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean). The minDegree >= 2
-      variant was registered in PALOMAR-2026-12-12-000003; prior-art check on 2026-12-23
-      found no published or registered disproof of the full delta = 1 conjecture; priority
-      uncertainty regarding unpublished work cannot be ruled out exhaustively.
+      variant was registered in PALOMAR-2026-12-12-000003. This submission provides an explicit
+      33-vertex, 44-edge minimum-degree-1 counterexample disproving the full conjecture in
+      Lean 4 (zero sorry, zero native_decide, strictly [propext, Classical.choice, Quot.sound]).
+      Prior-art check on arXiv, Palomar Registry, and google-deepmind/formal-conjectures on
+      2026-12-25 found no published or registered disproof of the full delta = 1 conjecture;
+      priority uncertainty regarding unpublished work cannot be ruled out exhaustively.
     author_endorsement: "not-contacted"
-  - title: "Explicit 33-vertex counterexample to Written on the Wall II Conjecture 392f"
-    type: original-proof
-    relationship: other
-    note: >-
-      Original machine-checked Lean 4 disproof produced at Presencis Ltd, using zero sorry,
-      zero native_decide, and strictly the three standard axioms
-      [propext, Classical.choice, Quot.sound].
 
 status:
   scope: >-
