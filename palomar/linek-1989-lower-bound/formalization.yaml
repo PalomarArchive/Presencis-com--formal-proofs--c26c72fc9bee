@@ -46,13 +46,23 @@ sources:
     location: "Unconditional N^0.1966 and conditional N^(1/2) lower bounds on I(N)"
     relationship: other
     note: >-
-      Prior published lower bounds on I(N) (April 2026). This submission provides a new
-      elementary 5-branch caterpillar Lean 4 proof of I(N) >= (1/16) * N^(5/8) for all N >= 84
-      (zero sorry, zero native_decide, strictly [propext, Classical.choice, Quot.sound]).
-      Prior-art check on arXiv, Palomar Registry, and google-deepmind/formal-conjectures on
-      2026-12-25 found no published or registered unconditional bound exceeding N^(5/8); priority
-      uncertainty regarding unpublished work cannot be ruled out exhaustively.
+      Prior published quantitative lower bounds on I(N) (April 2026): unconditional
+      Omega(N^0.1966) and conditional (on a prime-gap / additive hypothesis) Omega(N^(1/2)).
     author_endorsement: "not-contacted"
+  - title: "Elementary 5-branch caterpillar proof of I(N) >= (1/16) * N^(5/8) for all N >= 84"
+    type: original-proof
+    relationship: other
+    note: >-
+      New unconditional quantitative lower bound first presented and machine-checked in this
+      Lean 4 formalization (Presencis Ltd, zero sorry, zero native_decide, strictly
+      [propext, Classical.choice, Quot.sound]). Evidence for first-proof status: the strongest
+      prior published bounds on Linek's tree independent-set counting function I(N) are
+      Chan, Heilman, and Panova (arXiv:2604.19094, April 2026: unconditional N^0.1966,
+      conditional N^(1/2)); a literature and registry check across arXiv, Palomar Registry,
+      and google-deepmind/formal-conjectures on 2026-12-25 found no published or registered
+      proof of an unconditional Omega(N^(5/8)) bound or of our 5-branch caterpillar weight
+      construction. Remaining uncertainty: unpublished manuscripts or concurrent preprints
+      not yet indexed cannot be ruled out exhaustively.
 
 status:
   scope: >-
