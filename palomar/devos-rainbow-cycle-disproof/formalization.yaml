@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of DeVos's rainbow-cycle tournament conjecture (Sands-Sauer-Woodrow rainbow_cycle variant)"
+  description: >-
+    A complete, self-contained Lean 4 disproof of Matt DeVos's 2008 rainbow-cycle tournament
+    conjecture (Open Problem Garden; tracked as open in FormalConjectures/Other/SandsSauerWoodrow.lean
+    as SandsSauerWoodrow.sands_sauer_woodrow.variants.rainbow_cycle). The conjecture asks whether
+    every finite edge-coloured tournament (with any number of colours) that contains no rainbow
+    directed cycle of any length has a vertex reaching every other vertex by a monochromatic
+    directed path. Whereas the 6-vertex, 4-colour counterexample of Galeana-Sanchez and
+    Rojas-Monroy (2004) avoids rainbow directed 3-cycles but contains a rainbow directed 4-cycle,
+    we construct an explicit 6-vertex, 4-colour tournament on Fin 6 with zero rainbow directed
+    cycles of any length >= 3 (lengths 3 and 4 ruled out directly; lengths >= 5 impossible by
+    pigeonhole into 4 colours) and zero vertices reaching all others by monochromatic directed
+    paths (certified by closed reachability bitmasks showing each vertex v fails to reach v - 1).
+  authors:
+    - "Scott Brown"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Scott Brown"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C15"]
+
+sources:
+  - title: "Monochromatic reachability vs. rainbow triangles"
+    authors:
+      - "Matt DeVos"
+    id: "https://www.openproblemgarden.org/op/monochromatic_reachability_vs_rainbow_triangles"
+    type: other
+    location: "Second question (excluding rainbow directed cycles of any length)"
+    relationship: formalizes
+    note: >-
+      Original strengthening posed by Matt DeVos (2008) on Open Problem Garden and tracked as
+      open in google-deepmind/formal-conjectures (FormalConjectures/Other/SandsSauerWoodrow.lean,
+      SandsSauerWoodrow.sands_sauer_woodrow.variants.rainbow_cycle). The earlier 4-colour
+      counterexample of Galeana-Sanchez and Rojas-Monroy (Discrete Math. 282, 2004, pp. 275-276)
+      excludes rainbow directed 3-cycles only and contains a rainbow directed 4-cycle. This
+      submission constructs an explicit 6-vertex, 4-colour tournament avoiding rainbow directed
+      cycles of all lengths and having no monochromatic king, formalized in Lean 4 (zero sorry,
+      zero native_decide, strictly [propext, Classical.choice, Quot.sound]). Prior-art check on
+      Open Problem Garden, arXiv, Palomar Registry, and google-deepmind/formal-conjectures on
+      2026-12-25 found no published or registered disproof of the all-cycle-lengths variant;
+      priority uncertainty regarding unpublished work cannot be ruled out exhaustively.
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete Lean 4 disproof of `SandsSauerWoodrow.sands_sauer_woodrow_rainbow_cycle_false`,
+    negating `FormalConjectures/Other/SandsSauerWoodrow.lean`
+    (`SandsSauerWoodrow.sands_sauer_woodrow.variants.rainbow_cycle`) verbatim.
+    Zero sorry, zero native_decide, standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SandsSauerWoodrow.sands_sauer_woodrow_rainbow_cycle_false"
+      file: "SolutionDevosRainbowCycleDisproof.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-devos-rainbow-cycle-disproof.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted mathematical discovery and Lean 4 formalization"]
+      tool_setup: >-
+        AI-assisted SAT counterexample discovery (CaDiCaL) and Lean 4 formalization directed,
+        audited, and verified by Scott Brown (Presencis Ltd) on leanprover/lean4:v4.36.0
+        with Mathlib v4.36.0.
+  notes: >-
+    AI models assisted with SAT encoding, counterexample discovery, and Lean 4 formalization
+    under human direction by Scott Brown (Presencis Ltd), with full Lean 4 kernel and Comparator
+    verification against standard axioms only.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Scott Brown"
+  notes: >-
+    Self-assessed by the author: the 6-vertex, 4-colour counterexample tournament was
+    independently verified in Python (exhaustively checking all directed cycles of lengths
+    3, 4, 5, 6 and all monochromatic BFS reachability sets), audited against
+    FormalConjectures/Other/SandsSauerWoodrow.lean and FormalConjecturesForMathlib verbatim,
+    and mechanically verified by the Lean 4.36.0 kernel and Palomar Comparator against standard
+    axioms only (zero sorry, zero native_decide). No external human referee review yet.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Other/SandsSauerWoodrow.lean"
+    relationship: "adapts"
+    note: >-
+      Upstream Lean 4 statement of DeVos's rainbow-cycle tournament conjecture in Google
+      DeepMind's Formal Conjectures (SandsSauerWoodrow.sands_sauer_woodrow.variants.rainbow_cycle).
+      This submission negates that exact statement verbatim (using the exact definitions of
+      Digraph.IsTournament from FormalConjecturesForMathlib and SandsSauerWoodrow.MonoReachable)
+      and supplies a complete machine-checked disproof.
+
+acknowledgements: "Mathlib4 contributors, the Lean 4 team, and Google DeepMind Formal Conjectures."

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ChallengeDevosRainbowCycleDisproof",
+  "solution_module": "SolutionDevosRainbowCycleDisproof",
+  "theorem_names": [
+    "SandsSauerWoodrow.sands_sauer_woodrow_rainbow_cycle_false"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

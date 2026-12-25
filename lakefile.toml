@@ -13,7 +13,8 @@ defaultTargets = [
   "ChallengeArxiv260305100", "SolutionArxiv260305100",
   "ChallengeArxiv260316004", "SolutionArxiv260316004",
   "ChallengeArxiv240813346", "SolutionArxiv240813346",
-  "ChallengeErdos811Cliques", "SolutionErdos811Cliques"
+  "ChallengeErdos811Cliques", "SolutionErdos811Cliques",
+  "ChallengeDevosRainbowCycleDisproof", "SolutionDevosRainbowCycleDisproof"
 ]
 
 [leanOptions]
@@ -123,3 +124,11 @@ roots = ["ChallengeErdos811Cliques"]
 [[lean_lib]]
 name = "SolutionErdos811Cliques"
 roots = ["SolutionErdos811Cliques"]
+
+[[lean_lib]]
+name = "ChallengeDevosRainbowCycleDisproof"
+roots = ["ChallengeDevosRainbowCycleDisproof"]
+
+[[lean_lib]]
+name = "SolutionDevosRainbowCycleDisproof"
+roots = ["SolutionDevosRainbowCycleDisproof"]
